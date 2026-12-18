@@ -1,6 +1,6 @@
 
 import sqlite3
-from database import get_settings, save_alert, DB_NAME
+from backend.database import get_settings, save_alert, DB_NAME
 
 # Tracks the previous condition to prevent repeated alerts
 previous_level = "NORMAL"
