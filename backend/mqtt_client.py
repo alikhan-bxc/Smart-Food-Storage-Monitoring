@@ -2,8 +2,8 @@
 import json
 import paho.mqtt.client as mqtt
 
-from database import save_reading
-from alert_system import check_temperature
+from backend.database import save_reading
+from backend.alert_system import check_temperature
 
 BROKER = "broker.hivemq.com"
 PORT = 1883
