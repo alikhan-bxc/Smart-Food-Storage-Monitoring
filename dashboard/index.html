@@ -1,1 +1,97 @@
-// ESP32 and DHT11 sensor firmware
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Food Storage Monitoring</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<header class="header">
+    <div>
+        <h1>Smart Food Storage Monitoring</h1>
+        <p>IoT Temperature & Humidity Monitoring System</p>
+    </div>
+    <div id="deviceStatus" class="status offline">
+        Connecting...
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="cards">
+
+        <div class="card">
+            <h3>Temperature</h3>
+            <p id="temperature">-- °C</p>
+            <span>Current temperature</span>
+        </div>
+
+        <div class="card">
+            <h3>Humidity</h3>
+            <p id="humidity">-- %</p>
+            <span>Current humidity</span>
+        </div>
+
+        <div class="card">
+            <h3>Storage Condition</h3>
+            <p id="condition">Waiting...</p>
+            <span>Temperature assessment</span>
+        </div>
+
+        <div class="card">
+            <h3>Data Source</h3>
+            <p id="dataSource">--</p>
+            <span>Physical or simulated</span>
+        </div>
+
+    </section>
+
+    <section class="panel">
+        <h2>Temperature History</h2>
+        <canvas id="temperatureChart"></canvas>
+    </section>
+
+    <section class="panel">
+        <h2>Humidity History</h2>
+        <canvas id="humidityChart"></canvas>
+    </section>
+
+    <section class="panel">
+        <h2>Temperature Settings</h2>
+
+        <label for="warningTemp">Warning Threshold (°C)</label>
+        <input type="number" id="warningTemp" step="0.5">
+
+        <label for="criticalTemp">Critical Threshold (°C)</label>
+        <input type="number" id="criticalTemp" step="0.5">
+
+        <button onclick="updateSettings()">
+            Save Settings
+        </button>
+
+        <p id="settingsMessage"></p>
+    </section>
+
+    <section class="panel">
+        <h2>Recent Alerts</h2>
+        <div id="alerts">
+            No alerts available.
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>Smart Food Storage and Spoilage Risk Monitoring System</p>
+    <p>University IoT Project</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
